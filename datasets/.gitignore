@@ -1,0 +1,23 @@
+# Exclude data files (can be large) but keep documentation and small samples
+*.jsonl
+*.csv
+*.tsv
+*.parquet
+*.zip
+*.tar
+*.tar.gz
+*.pickle
+*.pkl
+*.npz
+*.npy
+*.bin
+*.arrow
+
+# But keep documentation, small samples, and download instructions
+!.gitignore
+!README.md
+!**/README.md
+!**/*_sample.csv
+!**/samples.json
+!**/download.sh
+!**/download_instructions.txt

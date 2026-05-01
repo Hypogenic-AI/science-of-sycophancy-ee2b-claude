@@ -1,0 +1,6 @@
+PDF: papers/2512.00656_2025_sycophancy_claims_human_in_the_loop.pdf
+Total pages: 5
+Pages per chunk: 6
+
+Chunks:
+  2512.00656_2025_sycophancy_claims_human_in_the_loop_chunk_001.pdf: pages 1-5

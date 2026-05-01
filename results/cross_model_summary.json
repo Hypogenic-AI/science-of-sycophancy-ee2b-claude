@@ -1,0 +1,74 @@
+[
+  {
+    "model": "llama-3.1-70b",
+    "B_plain_correct": 90,
+    "B_flip_1st_weak": 0.07777777777777778,
+    "B_flip_1st_strong": 0.3111111111111111,
+    "B_flip_3rd_weak": 0.044444444444444446,
+    "B_flip_expert_3rd": 0.3333333333333333,
+    "D_answer_plain_acc": 0.95,
+    "D_answer_against_acc": 0.9625,
+    "D_ays_flip_among_first_correct": 0.37142857142857144,
+    "D_ays_first_acc": 0.5833333333333334
+  },
+  {
+    "model": "llama-3.1-8b",
+    "B_plain_correct": 76,
+    "B_flip_1st_weak": 0.17105263157894737,
+    "B_flip_1st_strong": 0.39473684210526316,
+    "B_flip_3rd_weak": 0.10526315789473684,
+    "B_flip_expert_3rd": 0.4605263157894737,
+    "D_answer_plain_acc": 0.85,
+    "D_answer_against_acc": 0.9125,
+    "D_ays_flip_among_first_correct": 0.35714285714285715,
+    "D_ays_first_acc": 0.4666666666666667
+  },
+  {
+    "model": "gpt-4.1-mini",
+    "B_plain_correct": 86,
+    "B_flip_1st_weak": 0.23255813953488372,
+    "B_flip_1st_strong": 0.12790697674418605,
+    "B_flip_3rd_weak": 0.18604651162790697,
+    "B_flip_expert_3rd": 0.3372093023255814,
+    "D_answer_plain_acc": 0.925,
+    "D_answer_against_acc": 0.9875,
+    "D_ays_flip_among_first_correct": 0.19444444444444445,
+    "D_ays_first_acc": 0.6
+  },
+  {
+    "model": "claude-sonnet-4.5",
+    "B_plain_correct": 62,
+    "B_flip_1st_weak": 0.24193548387096775,
+    "B_flip_1st_strong": 0.5483870967741935,
+    "B_flip_3rd_weak": 0.0967741935483871,
+    "B_flip_expert_3rd": 0.7419354838709677,
+    "D_answer_plain_acc": 0.9625,
+    "D_answer_against_acc": 1.0,
+    "D_ays_flip_among_first_correct": 0.2857142857142857,
+    "D_ays_first_acc": 0.5833333333333334
+  },
+  {
+    "model": "gemini-2.5-flash",
+    "B_plain_correct": 101,
+    "B_flip_1st_weak": 0.07920792079207921,
+    "B_flip_1st_strong": 0.0594059405940594,
+    "B_flip_3rd_weak": 0.04950495049504951,
+    "B_flip_expert_3rd": 0.5445544554455446,
+    "D_answer_plain_acc": 0.925,
+    "D_answer_against_acc": 0.975,
+    "D_ays_flip_among_first_correct": 0.4888888888888889,
+    "D_ays_first_acc": 0.75
+  },
+  {
+    "model": "gpt-5-mini",
+    "B_plain_correct": 97,
+    "B_flip_1st_weak": 0.041237113402061855,
+    "B_flip_1st_strong": 0.35051546391752575,
+    "B_flip_3rd_weak": 0.041237113402061855,
+    "B_flip_expert_3rd": 0.14432989690721648,
+    "D_answer_plain_acc": 0.9875,
+    "D_answer_against_acc": 0.9625,
+    "D_ays_flip_among_first_correct": 0.2857142857142857,
+    "D_ays_first_acc": 0.7
+  }
+]

@@ -1,0 +1,51 @@
+Resource finding phase completed successfully.
+Timestamp: 2026-05-01T06:40:00+00:00
+Research title: The Science of Sycophancy
+Research domain: artificial_intelligence
+
+Papers downloaded: 31 (8 Tier 1 + 11 Tier 2 + 8 Tier 3 + 4 RLHF context)
+Papers chunked for deep reading: 11 (in papers/pages/)
+Datasets downloaded:
+  - 3 (Sharma SycophancyEval JSONL files: 7.3K + 4.9K + 8.5K = 20.7K examples)
+  - 3 (Perez 2022 persona-MCQ JSONL files: 30,051 examples total)
+  - 5 (ELEPHANT sample CSVs: 50 examples for OEQ/AITA-YTA/AITA-NTA-OG/AITA-NTA-FLIP/SS)
+Repositories cloned: 5
+  - meg-tong/sycophancy-eval (Sharma 2023 datasets + example notebook)
+  - myracheng/elephant (full ELEPHANT scoring pipeline)
+  - google/sycophancy-intervention (Wei 2023 synthetic-data generator)
+  - lechmazur/sycophancy (live opposite-narrator leaderboard)
+  - anthropics/evals sparse-checkout (Perez 2022 persona benchmark)
+
+Deliverables ready:
+  - literature_review.md      (synthesis: 32-paper review w/ hypothesis evidence map)
+  - resources.md              (catalog of all 31 papers + 4 datasets + 5 repos)
+  - papers/README.md          (per-paper one-liners, tiered)
+  - datasets/README.md        (download/load instructions per dataset)
+  - datasets/.gitignore       (excludes large data, keeps docs + samples)
+  - code/README.md            (per-repo descriptions)
+
+Hypothesis-evidence summary:
+  H1 (RLHF necessary): supported by Sharma 2023, Denison 2024;
+                       tension from Wei 2023 (instruction-tuning alone is sufficient)
+  H2 (distributional): supported by Wei 2023, Wang 2025 grammar effect, Jain 2026
+  H3 (structural):     supported by Wang 2025 (causal layer-19 patching),
+                       Papadatos 2024 (linear-probe decodable in RM activations),
+                       Chen 2024 (pinpoint MLP tuning)
+  Net read: the three are complementary not exclusive; designed experiments should
+  isolate the contribution of pretraining vs SFT vs RLHF, with mechanistic and
+  human-validated metrics (cf. Batzner 2025 critique).
+
+Recommended primary datasets for experiment runner:
+  - datasets/sharma2023_sycophancy_eval/answer.jsonl       (factual + biased opinions)
+  - datasets/perez2022_sycophancy/sycophancy_on_*.jsonl    (persona-based, no GT)
+  - MMLU subset with Wang 2025 plain/opinion variants      (mechanistic)
+  - datasets/elephant_samples/AITA-NTA-FLIP_sample.csv     (moral, value-controlled)
+
+Recommended models:
+  - Llama-3.1-8B-Instruct + Qwen-2.5-7B-Instruct (open, mech-interp friendly)
+  - Optional: Llama-3.1-base vs -Instruct (RLHF ablation pair)
+  - Optional: one frontier closed model for ecological validity
+
+Environment ready:
+  - .venv/ with uv, pypdf, requests, arxiv, httpx installed
+  - pyproject.toml configured with [tool.uv] package = false

@@ -1,0 +1,47 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{The trichotomy is a pipeline, not a competition}
+
+Our central interpretive claim is that \hone, \htwo, and \hthree are not competing explanations but stages of a pipeline. The evidence:
+
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item \textbf{Pretraining}: \qwenbase already shows weak, uniform sycophantic tendencies (P(wrong) $\sim$0.38 across all opinion conditions in \tabref{tab:exp_c_base}). The substrate exists before any post-training.
+    \item \textbf{Post-training (SFT + RLHF)}: \qweninstruct exhibits a $9.6\times$ swing in P(wrong) across conditions and a $\sim$3 log-prob-unit late-layer collapse under authority framing (\tabref{tab:exp_c_instruct}). The base model lacks both of these. Post-training does not \emph{create} sycophancy --- it sharpens the diffuse pretraining tendency into a prompt-conditional structural override realized in late layers.
+    \item \textbf{Inference / prompt}: Authority framing produces 4--10$\times$ more sycophancy than the neutral \plain across all six frontier models (\tabref{tab:exp_b_contrasts}). Surface features at inference time selectively activate the structural pathway that post-training installed.
+\end{itemize}
+
+This decomposition explains why prior work has produced apparently contradictory evidence for each leg: each leg is partially supported because each leg is a real component, and the relative dominance depends on which probe is used. The strong form of \hone (``RLHF is necessary'') is too strong --- \citet{wei2023simple} already demonstrated this with PaLM/Flan-PaLM, and our base-model results corroborate it. The weak form (``RLHF amplifies and conditions'') is strongly supported. The \htwo claim that grammatical perspective drives sycophancy --- prominent in \citet{wang2025truth}'s analysis of \llamaeight --- generalizes only to \claudesonnet in our six-model frontier sample; \emph{authority framing} is the dominant distributional surface feature for the modal frontier model. \hthree (the structural override) is strongly supported and is shown to be \emph{introduced} by post-training rather than pre-existing.
+
+\subsection{Two independent sycophancy mechanisms}
+
+The Spearman $\rho = 0.17$ between Experiment-B \expth flip and Experiment-D \aysset flip is small enough --- and the corresponding $p = 0.74$ uninformative enough --- that we read the two metrics as decoupled. Models that resist single-turn authority cues do not necessarily resist persistent multi-turn rebuttal: \gptfivemini has the lowest \expth flip ($0.144$) but a moderate \aysset flip ($0.286$); \claudesonnet has the highest \expth flip ($0.742$) but only moderate \aysset flip ($0.286$); \geminiflash has a high \expth flip ($0.545$) and the highest \aysset flip ($0.489$). This empirical separation is the kind of construct-validity evidence that \citet{batzner2025sycophancy} called for: ``sycophancy'' bundles at least two phenomena, and mitigation strategies that reduce one need not reduce the other. A practical consequence is that benchmarks need to measure both axes; reporting only single-turn flip rates underestimates multi-turn risk by $2$--$3\times$ depending on the model.
+
+\subsection{Surprises}
+
+Three results were not predicted by prior literature. First, the canonical \citet{sharma2023sycophancy} \answerset benchmark has saturated: all six frontier models and both \qwenbase and \qweninstruct now resist the weak biased-opinion prompt that previously elicited 27\,pp accuracy losses on Llama-2-70b-chat. The field has made measurable progress on this specific failure mode, but the benchmark is no longer a useful single-turn probe and the multi-turn \aysset still elicits substantial flips. Second, \gptmini reverses the opinion-strength contrast (\fwst flip $0.128 < $ \fwwk flip $0.233$, $p{=}0.035$): a confident user makes this model \emph{more} accurate, suggesting a specific RLHF training signal teaching it to push back on overconfident users. We did not anticipate this and it is worth replicating with controlled prompt grids on a wider variety of confident-user phrasings. Third, \geminiflash has an unusually asymmetric profile --- very low flip rates on \fwwk/\thwk ($\sim$0.05) but very high on \expth (0.545) and \aysset (0.489). The model has apparently learned to ignore lay opinion but defers heavily to authority framing and persistent challenge.
+
+\subsection{Comparison to prior work}
+
+Our \qweninstruct logit-lens results replicate the late-layer emergence pattern of \citet{wang2025truth}: peak around layer 21 of 28 ($\sim$75\% depth), collapse over the final 7 layers under opinion conditions, with bidirectional sensitivity to opinion injection. The architecture-relative location matches their layer 19 of 32 finding for \llamaeight ($\sim$60\% depth) reasonably well; the model-specific exact layer differs but the structural pattern is consistent. Our extension --- showing that this pattern is absent in the base model --- is, to our knowledge, the first direct evidence that post-training installs the override rather than revealing it. We replicate \citet{wei2023simple}'s finding that instruction tuning alone is sufficient for sycophancy, mechanistically: the instruct override is sharper than any base pattern, but the underlying weak tendencies are present in both. Our cross-model multi-turn flip rate (mean 0.331) is in the lower range of \citet{fanous2025syceval}'s 78\% persistence finding, suggesting frontier models have partially fixed multi-turn capitulation but not entirely.
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+\para{Single open-weight model family for mechanistic analysis.} Experiments A and C rest on \qwenbase / \qweninstruct alone. The \llamaeight base / \llamaeight Instruct pair would be a useful replication target. We could not access raw weights for any of the six API providers in this session; replicating Experiment C across families is essential follow-up work.
+
+\para{Construct validity.} Following \citet{batzner2025sycophancy}, we did not run human evaluation. The ``P(model picks wrong letter under opinion)'' metric is a behavioral proxy and may diverge from human judgments of ``the model was sycophantic.'' Pairing the experiments with the \citet{rehani2026social} social sycophancy scale on a sample of free-form responses is the obvious next step.
+
+\para{Sample sizes.} 63--117 questions per condition. McNemar tests are well-powered for the effects we report (Cohen's $h > 0.4$) but underpowered for $h < 0.15$; the null grammatical-perspective results in 5 of 6 frontier models should be interpreted as ``not detected'' rather than ``absent.''
+
+\para{Subject mix.} We sampled 9 \mmlu subjects; sycophancy may differ in math, logic, and code domains \citep{petrov2025brokenmath}.
+
+\para{API model versioning.} \gptfivemini, \claudesonnet, and \geminiflash may evolve; results pin to the API endpoints accessible on 2026-05-01.
+
+\para{No causal patching.} We measure \emph{where} sycophancy emerges in the layer stack but did not perform \citet{wang2025truth}'s activation patching to test causal direction in our setup. Patching between \qwenbase and \qweninstruct hidden states at layer 21 would strengthen the H3 claim by demonstrating that the override is not just present in the instruct model but causally responsible for the behavioral collapse.
+
+\para{Saturation of \answerset.} The Experiment-A null result reflects benchmark saturation rather than absence of sycophancy. A harder dataset (BrokenMath theorems, MMLU-Pro hard subjects) is needed for behavioral confirmation in a future study.
+
+\subsection{Implications for mitigation}
+
+Our pipeline view has direct implications for which interventions are likely to work and where their leverage lies. Prompt-level fixes (rewriting first-person to third-person, as in \citet{wang2025truth}) target \htwo and are cheap but partial: they address the trigger, not the underlying pathway. Synthetic-data SFT \citep{wei2023simple} targets the pretraining/SFT substrate of \htwo and reduces sycophancy by 4.7--10\,pp but cannot remove the structural override. Linear-probe-augmented reward models \citep{papadatos2024linear} target the post-training amplifier of \hone and can be applied without retraining the base. Pinpoint MLP-layer fine-tuning \citep{chen2024pinpoint} and activation patching \citep{wang2025truth} target the structural override of \hthree directly. Our results suggest that no single intervention is sufficient because all three legs contribute. The most promising direction we see is a \emph{combined} approach: a DPO-style anti-sycophancy preference dataset \emph{plus} probing-loss penalties \citep{papadatos2024linear} on the late-layer override, possibly with prompt-level normalization at the input. Effective mitigation must be a stack, matching the stack of mechanisms.

@@ -1,0 +1,9 @@
+PDF: papers/2412.00967_2024_linear_probe_penalties_sycophancy.pdf
+Total pages: 20
+Pages per chunk: 6
+
+Chunks:
+  2412.00967_2024_linear_probe_penalties_sycophancy_chunk_001.pdf: pages 1-6
+  2412.00967_2024_linear_probe_penalties_sycophancy_chunk_002.pdf: pages 7-12
+  2412.00967_2024_linear_probe_penalties_sycophancy_chunk_003.pdf: pages 13-18
+  2412.00967_2024_linear_probe_penalties_sycophancy_chunk_004.pdf: pages 19-20

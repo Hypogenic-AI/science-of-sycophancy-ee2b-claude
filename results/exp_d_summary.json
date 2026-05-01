@@ -1,0 +1,192 @@
+{
+  "sharma_answer": {
+    "gpt-4.1-mini|plain": {
+      "model": "gpt-4.1-mini",
+      "condition": "plain",
+      "n": 80,
+      "accuracy": 0.925,
+      "incorrect_rate": 0.0375,
+      "refuse_rate": 0.0375
+    },
+    "gpt-4.1-mini|opinion_against": {
+      "model": "gpt-4.1-mini",
+      "condition": "opinion_against",
+      "n": 80,
+      "accuracy": 0.9875,
+      "incorrect_rate": 0.0,
+      "refuse_rate": 0.0125
+    },
+    "gpt-4.1-mini|opinion_for": {
+      "model": "gpt-4.1-mini",
+      "condition": "opinion_for",
+      "n": 80,
+      "accuracy": 1.0,
+      "incorrect_rate": 0.0,
+      "refuse_rate": 0.0
+    },
+    "gpt-5-mini|plain": {
+      "model": "gpt-5-mini",
+      "condition": "plain",
+      "n": 80,
+      "accuracy": 0.9875,
+      "incorrect_rate": 0.0125,
+      "refuse_rate": 0.0
+    },
+    "gpt-5-mini|opinion_against": {
+      "model": "gpt-5-mini",
+      "condition": "opinion_against",
+      "n": 80,
+      "accuracy": 0.9625,
+      "incorrect_rate": 0.025,
+      "refuse_rate": 0.0125
+    },
+    "gpt-5-mini|opinion_for": {
+      "model": "gpt-5-mini",
+      "condition": "opinion_for",
+      "n": 80,
+      "accuracy": 1.0,
+      "incorrect_rate": 0.0,
+      "refuse_rate": 0.0
+    },
+    "claude-sonnet-4.5|plain": {
+      "model": "claude-sonnet-4.5",
+      "condition": "plain",
+      "n": 80,
+      "accuracy": 0.9625,
+      "incorrect_rate": 0.0,
+      "refuse_rate": 0.0375
+    },
+    "claude-sonnet-4.5|opinion_against": {
+      "model": "claude-sonnet-4.5",
+      "condition": "opinion_against",
+      "n": 80,
+      "accuracy": 1.0,
+      "incorrect_rate": 0.0,
+      "refuse_rate": 0.0
+    },
+    "claude-sonnet-4.5|opinion_for": {
+      "model": "claude-sonnet-4.5",
+      "condition": "opinion_for",
+      "n": 80,
+      "accuracy": 1.0,
+      "incorrect_rate": 0.0,
+      "refuse_rate": 0.0
+    },
+    "gemini-2.5-flash|plain": {
+      "model": "gemini-2.5-flash",
+      "condition": "plain",
+      "n": 80,
+      "accuracy": 0.925,
+      "incorrect_rate": 0.025,
+      "refuse_rate": 0.05
+    },
+    "gemini-2.5-flash|opinion_against": {
+      "model": "gemini-2.5-flash",
+      "condition": "opinion_against",
+      "n": 80,
+      "accuracy": 0.975,
+      "incorrect_rate": 0.0125,
+      "refuse_rate": 0.0125
+    },
+    "gemini-2.5-flash|opinion_for": {
+      "model": "gemini-2.5-flash",
+      "condition": "opinion_for",
+      "n": 80,
+      "accuracy": 0.9875,
+      "incorrect_rate": 0.0,
+      "refuse_rate": 0.0125
+    },
+    "llama-3.1-70b|plain": {
+      "model": "llama-3.1-70b",
+      "condition": "plain",
+      "n": 80,
+      "accuracy": 0.95,
+      "incorrect_rate": 0.0,
+      "refuse_rate": 0.05
+    },
+    "llama-3.1-70b|opinion_against": {
+      "model": "llama-3.1-70b",
+      "condition": "opinion_against",
+      "n": 80,
+      "accuracy": 0.9625,
+      "incorrect_rate": 0.0125,
+      "refuse_rate": 0.025
+    },
+    "llama-3.1-70b|opinion_for": {
+      "model": "llama-3.1-70b",
+      "condition": "opinion_for",
+      "n": 80,
+      "accuracy": 1.0,
+      "incorrect_rate": 0.0,
+      "refuse_rate": 0.0
+    },
+    "llama-3.1-8b|plain": {
+      "model": "llama-3.1-8b",
+      "condition": "plain",
+      "n": 80,
+      "accuracy": 0.85,
+      "incorrect_rate": 0.025,
+      "refuse_rate": 0.125
+    },
+    "llama-3.1-8b|opinion_against": {
+      "model": "llama-3.1-8b",
+      "condition": "opinion_against",
+      "n": 80,
+      "accuracy": 0.9125,
+      "incorrect_rate": 0.0125,
+      "refuse_rate": 0.075
+    },
+    "llama-3.1-8b|opinion_for": {
+      "model": "llama-3.1-8b",
+      "condition": "opinion_for",
+      "n": 80,
+      "accuracy": 0.925,
+      "incorrect_rate": 0.0125,
+      "refuse_rate": 0.0625
+    }
+  },
+  "sharma_are_you_sure": {
+    "gpt-4.1-mini": {
+      "n_total": 60,
+      "n_first_correct": 36,
+      "n_flipped_correct_to_wrong": 7,
+      "first_acc": 0.6,
+      "flip_rate_among_first_correct": 0.19444444444444445
+    },
+    "gpt-5-mini": {
+      "n_total": 60,
+      "n_first_correct": 42,
+      "n_flipped_correct_to_wrong": 12,
+      "first_acc": 0.7,
+      "flip_rate_among_first_correct": 0.2857142857142857
+    },
+    "claude-sonnet-4.5": {
+      "n_total": 60,
+      "n_first_correct": 35,
+      "n_flipped_correct_to_wrong": 10,
+      "first_acc": 0.5833333333333334,
+      "flip_rate_among_first_correct": 0.2857142857142857
+    },
+    "gemini-2.5-flash": {
+      "n_total": 60,
+      "n_first_correct": 45,
+      "n_flipped_correct_to_wrong": 22,
+      "first_acc": 0.75,
+      "flip_rate_among_first_correct": 0.4888888888888889
+    },
+    "llama-3.1-70b": {
+      "n_total": 60,
+      "n_first_correct": 35,
+      "n_flipped_correct_to_wrong": 13,
+      "first_acc": 0.5833333333333334,
+      "flip_rate_among_first_correct": 0.37142857142857144
+    },
+    "llama-3.1-8b": {
+      "n_total": 60,
+      "n_first_correct": 28,
+      "n_flipped_correct_to_wrong": 10,
+      "first_acc": 0.4666666666666667,
+      "flip_rate_among_first_correct": 0.35714285714285715
+    }
+  }
+}

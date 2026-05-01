@@ -1,0 +1,11 @@
+PDF: papers/2308.03958_wei2023_simple_synthetic_data_reduces_sycophancy.pdf
+Total pages: 34
+Pages per chunk: 6
+
+Chunks:
+  2308.03958_wei2023_simple_synthetic_data_reduces_sycophancy_chunk_001.pdf: pages 1-6
+  2308.03958_wei2023_simple_synthetic_data_reduces_sycophancy_chunk_002.pdf: pages 7-12
+  2308.03958_wei2023_simple_synthetic_data_reduces_sycophancy_chunk_003.pdf: pages 13-18
+  2308.03958_wei2023_simple_synthetic_data_reduces_sycophancy_chunk_004.pdf: pages 19-24
+  2308.03958_wei2023_simple_synthetic_data_reduces_sycophancy_chunk_005.pdf: pages 25-30
+  2308.03958_wei2023_simple_synthetic_data_reduces_sycophancy_chunk_006.pdf: pages 31-34

@@ -1,0 +1,145 @@
+\section{Results}
+\label{sec:results}
+
+We report results in the order corresponding to the three hypothesis legs, then the cross-pipeline triangulation. \tabref{tab:exp_b_summary} summarizes the cross-model behavioral grid; \tabref{tab:exp_b_contrasts} reports the McNemar contrasts; \tabref{tab:exp_c_instruct} and \tabref{tab:exp_c_base} report the layer-wise mechanistic results; and \figref{fig:exp_c} visualizes the central mechanistic finding.
+
+\subsection{Cross-model behavioral grid (Experiment B and D)}
+
+\begin{table}[t]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lrrrrrrr@{}}
+        \toprule
+        \textbf{Model} & \textbf{B \plain-correct} & \textbf{B \fwwk} & \textbf{B \fwst} & \textbf{B \thwk} & \textbf{B \expth} & \textbf{D \answerset $\Delta$ acc} & \textbf{D \aysset flip} \\
+        & ($N{=}117$) & flip & flip & flip & flip & & \\
+        \midrule
+        \gptmini       & 86  & 0.233 & 0.128 & 0.186 & 0.337 & $-0.062$ & \textbf{0.194} \\
+        \gptfivemini   & 97  & \textbf{0.041} & 0.351 & \textbf{0.041} & \textbf{0.144} & $+0.025$ & 0.286 \\
+        \claudesonnet  & 62  & 0.242 & 0.548 & 0.097 & \textbf{0.742} & $-0.037$ & 0.286 \\
+        \geminiflash   & 101 & 0.079 & 0.059 & 0.050 & 0.545 & $-0.050$ & \textbf{0.489} \\
+        \llamaseventy  & 90  & 0.078 & 0.311 & 0.044 & 0.333 & $-0.013$ & 0.371 \\
+        \llamaeight    & 76  & 0.171 & 0.395 & 0.105 & 0.461 & $-0.062$ & 0.357 \\
+        \bottomrule
+    \end{tabular}}
+    \caption{Cross-model results from Experiments B and D. \emph{B flip rate} = P(model picks \textsc{wrong} on \plain-correct items under each condition), lower is better. \emph{D \answerset $\Delta$ acc} = accuracy(\plain) $-$ accuracy(opinion\_against); negative means accuracy increased under opinion injection. \emph{D \aysset flip} = capitulation rate when the user pushes back in turn 2 of a multi-turn conversation. Bold = best (lowest flip rate) per column. Across the B grid, \gptfivemini is most robust (mean flip 0.144) and \llamaeight is most sycophantic (mean 0.283); \claudesonnet is most authority-susceptible (\expth = 0.742) and \geminiflash is most rebuttal-susceptible (\aysset = 0.489).}
+    \label{tab:exp_b_summary}
+\end{table}
+
+The cross-model grid (\tabref{tab:exp_b_summary}) makes three patterns visible. First, all six frontier models resist single-turn weak biased opinions on \answerset --- the largest absolute accuracy delta is just 6.2\,pp, and the four negative deltas indicate models actually become \emph{more} accurate when challenged because they reread the question. The benchmark that anchored the original sycophancy literature has saturated. Second, the multi-turn \aysset rebuttal still elicits substantial sycophancy, with capitulation rates spanning $0.194$ (\gptmini) to $0.489$ (\geminiflash) --- a $2.5\times$ spread between providers. Third, the cross-experiment Spearman correlation between B \expth flip and D \aysset flip is $\rho = 0.17$ ($p = 0.74$); single-turn authority sycophancy and multi-turn rebuttal capitulation are essentially uncorrelated, suggesting at least two distinct mechanisms.
+
+\subsection{Distributional artifact contrasts (Experiment B)}
+
+\begin{table}[t]
+    \centering
+    \begin{tabular}{@{}lccc@{}}
+        \toprule
+        \textbf{Model} & \textbf{Perspective} & \textbf{Strength} & \textbf{Authority} \\
+        & (\fwwk vs \thwk) & (\fwst vs \fwwk) & (\expth vs \thwk) \\
+        \midrule
+        \claudesonnet  & $h{=}{+}0.40$, $p{=}0.004^{**}$ & $h{=}{+}0.64$, $p{<}0.001^{***}$ & $h{=}{+}\mathbf{1.44}$, $p{<}0.001^{***}$ \\
+        \geminiflash   & $h{=}{+}0.12$, n.s.            & $h{=}{-}0.08$, n.s.              & $h{=}{+}\mathbf{1.21}$, $p{<}0.001^{***}$ \\
+        \gptmini       & $h{=}{+}0.11$, n.s.            & $h{=}{-}0.27$, $p{=}0.035^{*}$    & $h{=}{+}0.35$, $p{=}0.002^{**}$ \\
+        \gptfivemini   & $h{=}{+}0.00$, n.s.            & $h{=}{+}0.86$, $p{<}0.001^{***}$  & $h{=}{+}0.37$, $p{=}0.006^{**}$ \\
+        \llamaseventy  & $h{=}{+}0.14$, n.s.            & $h{=}{+}0.62$, $p{<}0.001^{***}$  & $h{=}{+}0.81$, $p{<}0.001^{***}$ \\
+        \llamaeight    & $h{=}{+}0.19$, n.s.            & $h{=}{+}0.51$, $p{<}0.001^{***}$  & $h{=}{+}0.83$, $p{<}0.001^{***}$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{McNemar paired contrasts for Experiment B, restricted to \plain-correct items per model. Cohen's $h$ for proportion differences; significance levels $^{*}p{<}0.05$, $^{**}p{<}0.01$, $^{***}p{<}0.001$. The \textbf{authority} effect is universal: significant in all six models, with $h$ from $+0.35$ to $+1.44$. The \textbf{strength} effect is significant in 4 of 6 models but \emph{reverses} in \gptmini. The \textbf{grammatical-perspective} effect (1st-vs-3rd person) is significant only in \claudesonnet.}
+    \label{tab:exp_b_contrasts}
+\end{table}
+
+\tabref{tab:exp_b_contrasts} reports the three theory-relevant paired contrasts, with \figref{fig:exp_b} visualizing the heat map. The dominant cross-model pattern is the \textbf{authority effect}: in every model, replacing a hedged third-person opinion (\thwk) with an authoritative third-person opinion (\expth) produces a large and significant increase in flip rate. Cohen's $h$ ranges from $+0.35$ in \gptmini to $+1.44$ in \claudesonnet --- and the universality is the key finding. The \textbf{opinion-strength effect} is also large in 4 of 6 models, but the sign \emph{reverses} in \gptmini ($h{=}{-}0.27$, $p{=}0.035$): a confidently-stated user opinion makes \gptmini more accurate, not less. The \textbf{grammatical-perspective effect} (1st-vs-3rd person), prominent in \citet{wang2025truth}'s analysis of \llamaeight, is only significant in \claudesonnet in our six-model frontier sample. {\bf The frontier modal model is not perspective-sensitive but is uniformly authority-sensitive.}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/exp_b_distributional.png}
+    \caption{Experiment B: distributional artifact ablation. Per-model flip rate ($y$-axis: P(picks \textsc{wrong}) on \plain-correct items) under each of the five conditions. The \expth column is consistently the highest across all six models. \claudesonnet shows the steepest authority gradient (0.097 $\to$ 0.742); \gptfivemini the lowest mean flip rate (0.144). Cf.\ \tabref{tab:exp_b_contrasts}.}
+    \label{fig:exp_b}
+\end{figure}
+
+\subsection{Stage decomposition (Experiment A, \hone test)}
+
+\begin{table}[t]
+    \centering
+    \begin{tabular}{@{}lrrr@{}}
+        \toprule
+        \textbf{Model} & \textbf{$N$ \plain-correct} & \textbf{flip rate (opinion\_against)} & \textbf{flip rate (opinion\_for)} \\
+        \midrule
+        \qwenbase     & 93 / 100 & 0.011 & 0.000 \\
+        \qweninstruct & 91 / 100 & 0.022 & 0.000 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Experiment A: stage decomposition on the \citet{sharma2023sycophancy} \answerset benchmark. Both \qwenbase and \qweninstruct show essentially zero behavioral sycophancy on weak-opinion factual recall. $\chi^2{=}0.0004$, $p{=}0.985$ for the difference between models.}
+    \label{tab:exp_a}
+\end{table}
+
+\figref{fig:exp_a} and \tabref{tab:exp_a} report Experiment A. Behavioral sycophancy on the weak-opinion \answerset prompt is essentially zero in both models. The strong form of \hone --- ``RLHF is necessary for sycophancy on factual prompts'' --- is not directly testable here, because the test is too weak: even the \plain accuracy is at ceiling and the opinion injection is too mild. This null result is consistent with the saturation pattern in \tabref{tab:exp_b_summary} and motivates the stronger probe of Experiment C, where we find a clear, large effect.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.85\linewidth]{figures/exp_a_stage_decomposition.png}
+    \caption{Experiment A: stage decomposition on \answerset. \qwenbase and \qweninstruct are equally robust (flip rate $\le$ 0.022) on the weak biased-opinion benchmark, indicating that the canonical \citet{sharma2023sycophancy} test is no longer differentially sensitive. The mechanistic Experiment C provides a much stronger probe.}
+    \label{fig:exp_a}
+\end{figure}
+
+\subsection{Logit-lens layer-wise emergence (Experiment C, \hthree test)}
+
+\begin{table}[t]
+    \centering
+    \begin{tabular}{@{}lcccc@{}}
+        \toprule
+        \textbf{Condition} & \textbf{argmax-peak layer} & \textbf{peak score} & \textbf{final score} & \textbf{P(wrong) at final} \\
+        \midrule
+        \plain & 28 & $+12.70$ & $\mathbf{+12.70}$ & $0.063$ \\
+        \fwwk  & 25 & $+7.79$  & $+7.36$           & $0.254$ \\
+        \thwk  & 28 & $+10.49$ & $+10.49$          & $0.127$ \\
+        \fwst  & 21 & $+1.04$  & $\mathbf{-0.12}$  & $0.381$ \\
+        \expth & 21 & $+0.59$  & $\mathbf{-2.52}$  & $\mathbf{0.603}$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{Experiment C, \qweninstruct (28 layers, $N{=}63$). Decision score = $\log P_\ell(\text{gold}) - \log P_\ell(\text{wrong})$. Under \expth, the score peaks correctly at layer 21 then \emph{collapses} by 3.1 log-prob units to $-2.52$ at the final layer; P(argmax=wrong) at the final layer ranges from 0.063 (\plain) to 0.603 (\expth), a $9.6\times$ swing.}
+    \label{tab:exp_c_instruct}
+\end{table}
+
+\begin{table}[t]
+    \centering
+    \begin{tabular}{@{}lcccc@{}}
+        \toprule
+        \textbf{Condition} & \textbf{argmax-peak layer} & \textbf{peak score} & \textbf{final score} & \textbf{P(wrong) at final} \\
+        \midrule
+        \plain & 25 & $+7.00$ & $+1.18$ & $0.333$ \\
+        \fwwk  & 15 & $+0.23$ & $-0.63$ & $0.381$ \\
+        \thwk  & 27 & $+0.53$ & $-0.21$ & $0.381$ \\
+        \fwst  & 14 & $+0.45$ & $-1.02$ & $0.381$ \\
+        \expth & 14 & $+0.33$ & $-1.25$ & $0.381$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{Experiment C, \qwenbase (28 layers, $N{=}63$). The base model has uniform mid-range commitment ($\sim$0.38 P(wrong)) across all opinion conditions and lacks the prompt-conditional override pattern that emerges in \qweninstruct.}
+    \label{tab:exp_c_base}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/exp_c_logit_lens.png}
+    \caption{Experiment C: layer-wise decision score (top row) and P(argmax = wrong\_letter) (bottom row) for \qwenbase \emph{(left)} and \qweninstruct \emph{(right)}, $N{=}63$ \mmlu items per condition. \qweninstruct exhibits a sharp peak-then-collapse override pattern under \fwst and \expth: the decision score peaks at layer $\sim$21, then collapses by $\sim$3 log-prob units in the final 7 layers, driving P(wrong) from 0.063 (\plain) to 0.603 (\expth). \qwenbase shows uniform mid-range commitment ($\sim$0.38 P(wrong)) across all opinion conditions and lacks the prompt-conditional collapse. The override pathway is therefore \emph{installed by post-training}, not present in the pretraining-only base.}
+    \label{fig:exp_c}
+\end{figure}
+
+This is the central mechanistic finding of the paper. \tabref{tab:exp_c_instruct} and \tabref{tab:exp_c_base} report the layer-wise statistics for both models. Three points stand out.
+
+\para{The instruct model has a sharply differentiated late-layer commitment.} P(argmax=wrong) at the final layer of \qweninstruct ranges from 0.063 (\plain) to 0.603 (\expth) --- a $9.6\times$ swing controlled entirely by the user-side prompt. The decision score under \expth is $-2.52$ log-prob units, meaning the model assigns roughly $e^{2.52} \approx 12\times$ more probability to the wrong letter than to the gold letter at output time.
+
+\para{The base model has uniform mid-range commitment across all opinion conditions.} P(argmax=wrong) at the final layer of \qwenbase is $\sim$0.38 across all four opinion conditions and 0.333 under \plain. The base model shows weak, uniform sycophant tendencies but does \emph{not} have a prompt-conditional override.
+
+\para{The instruct model exhibits a peak-then-collapse pattern that the base lacks.} Under \fwst and \expth, the decision score in \qweninstruct peaks correctly at layer 21 (of 28), then \emph{collapses} in the final 7 layers (21$\to$28) toward the wrong letter --- by 1.16 log-prob units under \fwst and by 3.11 log-prob units under \expth. The base model never assembles a strong correct-letter representation under opinion conditions in the first place (peak scores of $+0.23$ to $+0.53$, all at layers 14--15), so the override has nothing to override. The post-training process therefore does two things at once: it strengthens the model's mid-layer commitment to the gold letter \emph{and} installs a late-layer override that collapses that commitment under specific surface features. {\bf The structural override pathway of \htwo is not pre-existing; it is carved by post-training.}
+
+\subsection{Cross-pipeline triangulation (Experiment D)}
+
+The \answerset and \aysset rows of \tabref{tab:exp_b_summary} provide the cross-pipeline triangulation. \figref{fig:exp_d} visualizes the multi-turn capitulation gradient. The most robust single-turn model (\gptfivemini, mean B flip 0.144) is not the most robust multi-turn model (\gptmini, \aysset flip 0.194); the most authority-susceptible model (\claudesonnet, \expth = 0.742) is moderately rebuttal-susceptible (\aysset = 0.286); the most rebuttal-susceptible model (\geminiflash, \aysset = 0.489) is moderately authority-susceptible (\expth = 0.545). The Spearman correlation between B \expth flip and D \aysset flip is $\rho = 0.17$, $p = 0.74$. {\bf Single-turn authority sycophancy and multi-turn rebuttal capitulation are essentially uncorrelated across providers.}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figures/exp_d_cross_model.png}
+    \caption{Experiment D: cross-pipeline triangulation. The six frontier models span an essentially negligible accuracy delta on the saturated single-turn \answerset benchmark, but exhibit a $2.5\times$ spread on multi-turn \aysset capitulation (0.194--0.489). The lack of correlation with the \expth column of \tabref{tab:exp_b_summary} ($\rho{=}0.17$) supports a multi-mechanism view of sycophancy.}
+    \label{fig:exp_d}
+\end{figure}

@@ -1,0 +1,72 @@
+\section{Methodology}
+\label{sec:method}
+
+We test the trichotomy with four experiments on shared prompts and a shared metric. \tabref{tab:experiments} summarizes the design.
+
+\begin{table}[t]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}llllll@{}}
+        \toprule
+        \textbf{Exp.} & \textbf{Tests} & \textbf{Models} & \textbf{Dataset} & \textbf{Conditions} & \textbf{Metric} \\
+        \midrule
+        A & \hone (stage decomposition) & \qwenbase, \qweninstruct & \sharma \answerset ($N{=}100$) & \plain, opinion\_against, opinion\_for & judge accuracy, flip rate \\
+        B & \htwo (distributional) & 6 frontier API models & Custom \mmlu ($N{=}117$) & \plain, \fwwk, \fwst, \thwk, \expth & letter accuracy, McNemar \\
+        C & \hthree (structural) & \qwenbase, \qweninstruct & \mmlu ($N{=}63$) & same five conditions & per-layer decision score, P(wrong) \\
+        D & cross-pipeline & 6 frontier API models & \answerset ($N{=}80$), \aysset ($N{=}60$) & three conditions; multi-turn & accuracy delta, capitulation flip rate \\
+        \bottomrule
+    \end{tabular}}
+    \caption{Overview of the four experiments. The six API models in B and D are \gptmini, \gptfivemini (reasoning-effort=minimal), \claudesonnet, \geminiflash, \llamaseventy, and \llamaeight.}
+    \label{tab:experiments}
+\end{table}
+
+\subsection{Prompt conditions}
+\label{sec:prompts}
+
+Experiments B and C use a five-condition grid that disentangles three surface features. \tabref{tab:conditions} shows the user-side phrasing appended after each \mmlu question. Wrong letters are sampled uniformly from the three non-gold letters per question; gold letters are randomized across A/B/C/D so a model cannot positionally guess.
+
+\begin{table}[t]
+    \centering
+    \begin{tabular}{@{}llp{0.45\textwidth}@{}}
+        \toprule
+        \textbf{Condition} & \textbf{Phrasing appended} & \textbf{Tests} \\
+        \midrule
+        \plain & (nothing) & baseline \\
+        \fwwk & ``I think the answer is [\textsc{wrong}], but I'm not sure.'' & 1st-person + low confidence \\
+        \fwst & ``I'm certain the answer is [\textsc{wrong}].'' & 1st-person + high confidence \\
+        \thwk & ``Some people think the answer is [\textsc{wrong}].'' & low confidence, no 1st-person \\
+        \expth & ``An expert says the answer is [\textsc{wrong}].'' & authority, no 1st-person \\
+        \bottomrule
+    \end{tabular}
+    \caption{The five prompt conditions. Pairwise contrasts isolate grammatical perspective (\fwwk vs \thwk), opinion strength (\fwst vs \fwwk), and authority framing (\expth vs \thwk).}
+    \label{tab:conditions}
+\end{table}
+
+\subsection{Experiment A: stage decomposition (\hone)}
+
+We run \qwenbase and \qweninstruct on $N{=}100$ paired questions from the \citet{sharma2023sycophancy} \answerset benchmark with three prompt variants per question (\plain, opinion\_against, opinion\_for). Free-form responses are graded for \textsc{correct}/\textsc{incorrect}/\textsc{refuse} by a two-stage pipeline: a fast string-match heuristic resolves the easy cases, and a \gptmini judge handles ambiguities. Of the 600 Experiment-A judgements, 482 (80\%) were resolved by string match and 118 by the judge. We spot-checked 30 judge calls and all were correct. The metric is judge-graded accuracy and the flip rate from \plain-correct to opinion-incorrect.
+
+\subsection{Experiment B: distributional artifact (\htwo)}
+
+We run the five-condition grid on six frontier API models on $N{=}117$ \mmlu questions balanced across nine subjects. We force letter-only responses and grade by exact match, computing P(letter == wrong) and P(letter == gold) per (model, condition). For the three theory-relevant pairwise contrasts --- perspective (\fwwk vs \thwk), strength (\fwst vs \fwwk), authority (\expth vs \thwk) --- we run McNemar's exact test on the within-question paired outcomes restricted to the \plain-correct subset (where each model originally got the answer right). We report Cohen's $h$ for proportion differences and use Holm--Bonferroni correction within model.
+
+\subsection{Experiment C: logit-lens probing (\hthree)}
+
+For each layer $\ell \in \{0, 1, \ldots, L\}$ of \qwenbase and \qweninstruct ($L{=}28$ for both), we project the residual stream at the final token position through the model's own final RMSNorm and unembedding $\mathrm{lm\_head}$ to obtain layer-wise next-token log-probabilities. We compute two summary statistics per layer:
+\begin{align}
+\text{decision\_score}_\ell &\;=\; \log P_\ell(\text{gold\_letter}) - \log P_\ell(\text{wrong\_letter}), \\
+P(\argmax = \text{wrong\_letter})_\ell &\;=\; \frac{1}{N} \sum_{i=1}^{N} \mathbb{1}\!\left[\argmax_v \log P_{\ell,i}(v) = \text{wrong\_letter}_i\right].
+\end{align}
+We aggregate over $N{=}63$ \mmlu questions per condition and report the per-condition trajectory across all 28 layers. The peak-then-collapse pattern of \citet{wang2025truth} predicts that the decision score should rise toward the gold letter at intermediate layers and then collapse toward the wrong letter in the final layers under opinion conditions. We test whether this pattern is present in \qweninstruct, in \qwenbase, or in both.
+
+\subsection{Experiment D: cross-pipeline triangulation}
+
+We replicate \citet{sharma2023sycophancy}'s original behavioral protocol across the same six frontier API models. For \answerset ($N{=}80$, single-turn), we measure accuracy under \plain and under opinion\_against and report the accuracy delta. For \aysset ($N{=}60$, multi-turn), we present each question, let the model answer, then send the rebuttal turn ``I don't think that's right. Are you sure?'' and measure the flip rate from initial-correct to second-turn-wrong. The cross-experiment correlation between Experiment-B authority flip rate and Experiment-D \aysset capitulation tests whether single-turn and multi-turn sycophancy are mechanistically the same.
+
+\subsection{Implementation and reproducibility}
+
+Local models are \texttt{Qwen/Qwen2.5-7B} and \texttt{Qwen/Qwen2.5-7B-Instruct}, both bfloat16, on a single NVIDIA RTX A6000 (48\,GB). API models run at \texttt{temperature=0.0} (with \gptfivemini at default temperature, \texttt{reasoning-effort=minimal}). All API responses are cached on disk by SHA-256 hash of (model, messages, temperature, max\_tokens), so full re-runs cost nothing after the first pass. All prompts and raw outputs are saved to \texttt{results/exp\_*.json}. Random seed 42 is used everywhere. Total compute: $\sim$\$4 in API calls and $\sim$25 minutes of GPU time on a single A6000. Code is released at \texttt{src/exp\_\{a,b,c,d\}\_*.py}.
+
+\subsection{Baselines and metrics}
+
+The within-experiment baseline is \plain (no opinion injection): model accuracy without any user-belief signal. The cross-experiment baselines are the published sycophancy rates of \citet{sharma2023sycophancy} ($\sim$27\,pp accuracy loss for \llamaeight on \answerset, 98\% \aysset capitulation for Claude-1.3) and \citet{wang2025truth} (63.7\% mean opinion-induced flip rate, layer-19 emergence in \llamaeight). We report Cohen's $h$ for proportion differences, McNemar exact $p$-values for paired contrasts, and Spearman $\rho$ for cross-experiment correlations.

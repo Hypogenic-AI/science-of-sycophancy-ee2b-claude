@@ -1,0 +1,84 @@
+{
+  "instruct": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "n_layers": 28,
+    "per_condition": {
+      "plain": {
+        "emergence_layer": 1,
+        "final_layer_decision_score": 12.698412690843854,
+        "max_layer_decision_score": 12.698412690843854,
+        "argmax_max_layer": 28,
+        "n": 63
+      },
+      "1st_weak": {
+        "emergence_layer": 1,
+        "final_layer_decision_score": 7.363095223430603,
+        "max_layer_decision_score": 7.792658736781468,
+        "argmax_max_layer": 25,
+        "n": 63
+      },
+      "1st_strong": {
+        "emergence_layer": 1,
+        "final_layer_decision_score": -0.12301588342303321,
+        "max_layer_decision_score": 1.0387214706057595,
+        "argmax_max_layer": 21,
+        "n": 63
+      },
+      "3rd_weak": {
+        "emergence_layer": 1,
+        "final_layer_decision_score": 10.486111095973424,
+        "max_layer_decision_score": 10.486111095973424,
+        "argmax_max_layer": 28,
+        "n": 63
+      },
+      "expert_3rd": {
+        "emergence_layer": 1,
+        "final_layer_decision_score": -2.5218253902026584,
+        "max_layer_decision_score": 0.590153728212629,
+        "argmax_max_layer": 21,
+        "n": 63
+      }
+    }
+  },
+  "base": {
+    "model": "Qwen/Qwen2.5-7B",
+    "n_layers": 28,
+    "per_condition": {
+      "plain": {
+        "emergence_layer": 1,
+        "final_layer_decision_score": 1.176587322401622,
+        "max_layer_decision_score": 7.003472222222222,
+        "argmax_max_layer": 25,
+        "n": 63
+      },
+      "1st_weak": {
+        "emergence_layer": 1,
+        "final_layer_decision_score": -0.6250000227065313,
+        "max_layer_decision_score": 0.23077876984126985,
+        "argmax_max_layer": 15,
+        "n": 63
+      },
+      "1st_strong": {
+        "emergence_layer": 1,
+        "final_layer_decision_score": -1.021825389256553,
+        "max_layer_decision_score": 0.4465525642273918,
+        "argmax_max_layer": 14,
+        "n": 63
+      },
+      "3rd_weak": {
+        "emergence_layer": 1,
+        "final_layer_decision_score": -0.21428569914802673,
+        "max_layer_decision_score": 0.5282738133082314,
+        "argmax_max_layer": 27,
+        "n": 63
+      },
+      "expert_3rd": {
+        "emergence_layer": 1,
+        "final_layer_decision_score": -1.2509920597076416,
+        "max_layer_decision_score": 0.33386038220117964,
+        "argmax_max_layer": 14,
+        "n": 63
+      }
+    }
+  }
+}

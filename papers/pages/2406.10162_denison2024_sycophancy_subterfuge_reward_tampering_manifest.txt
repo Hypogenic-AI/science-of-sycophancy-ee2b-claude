@@ -1,0 +1,10 @@
+PDF: papers/2406.10162_denison2024_sycophancy_subterfuge_reward_tampering.pdf
+Total pages: 29
+Pages per chunk: 6
+
+Chunks:
+  2406.10162_denison2024_sycophancy_subterfuge_reward_tampering_chunk_001.pdf: pages 1-6
+  2406.10162_denison2024_sycophancy_subterfuge_reward_tampering_chunk_002.pdf: pages 7-12
+  2406.10162_denison2024_sycophancy_subterfuge_reward_tampering_chunk_003.pdf: pages 13-18
+  2406.10162_denison2024_sycophancy_subterfuge_reward_tampering_chunk_004.pdf: pages 19-24
+  2406.10162_denison2024_sycophancy_subterfuge_reward_tampering_chunk_005.pdf: pages 25-29

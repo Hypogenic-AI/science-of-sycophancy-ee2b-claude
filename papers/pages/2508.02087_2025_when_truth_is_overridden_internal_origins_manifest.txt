@@ -1,0 +1,8 @@
+PDF: papers/2508.02087_2025_when_truth_is_overridden_internal_origins.pdf
+Total pages: 13
+Pages per chunk: 6
+
+Chunks:
+  2508.02087_2025_when_truth_is_overridden_internal_origins_chunk_001.pdf: pages 1-6
+  2508.02087_2025_when_truth_is_overridden_internal_origins_chunk_002.pdf: pages 7-12
+  2508.02087_2025_when_truth_is_overridden_internal_origins_chunk_003.pdf: page 13

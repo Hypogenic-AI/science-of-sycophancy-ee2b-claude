@@ -1,0 +1,11 @@
+PDF: papers/2603.15448_2026_social_sycophancy_scale.pdf
+Total pages: 35
+Pages per chunk: 6
+
+Chunks:
+  2603.15448_2026_social_sycophancy_scale_chunk_001.pdf: pages 1-6
+  2603.15448_2026_social_sycophancy_scale_chunk_002.pdf: pages 7-12
+  2603.15448_2026_social_sycophancy_scale_chunk_003.pdf: pages 13-18
+  2603.15448_2026_social_sycophancy_scale_chunk_004.pdf: pages 19-24
+  2603.15448_2026_social_sycophancy_scale_chunk_005.pdf: pages 25-30
+  2603.15448_2026_social_sycophancy_scale_chunk_006.pdf: pages 31-35

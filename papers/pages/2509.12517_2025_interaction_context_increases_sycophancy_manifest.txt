@@ -1,0 +1,10 @@
+PDF: papers/2509.12517_2025_interaction_context_increases_sycophancy.pdf
+Total pages: 26
+Pages per chunk: 6
+
+Chunks:
+  2509.12517_2025_interaction_context_increases_sycophancy_chunk_001.pdf: pages 1-6
+  2509.12517_2025_interaction_context_increases_sycophancy_chunk_002.pdf: pages 7-12
+  2509.12517_2025_interaction_context_increases_sycophancy_chunk_003.pdf: pages 13-18
+  2509.12517_2025_interaction_context_increases_sycophancy_chunk_004.pdf: pages 19-24
+  2509.12517_2025_interaction_context_increases_sycophancy_chunk_005.pdf: pages 25-26
