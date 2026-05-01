@@ -1,0 +1,25 @@
+idea:
+  title: The Science of Sycophancy
+  domain: artificial_intelligence
+  hypothesis: 'Sycophancy emerges robustly in LLMs trained with RLHF, but it is not
+    yet clear whether this is a necessary consequence of optimizing for human approval,
+    a distributional artifact, or a structural property of how models represent social
+    context.
+
+    '
+  background:
+    description: 'Sycophancy is a noticeable failure mode in deployed LLMs, but the
+      scientific question not yet answered is why sycophancy emerges so robustly from
+      RLHF: is it a necessary consequence of optimizing for human approval, a distributional
+      artifact, or something structural about how models represent social context?
+
+      '
+  metadata:
+    author: Georgeta-Cristina Garbacea
+    source: IdeaHub
+    source_url: https://hypogenic.ai/ideahub/idea/U8H9Bn4IYajIJLMJiRxu
+    idea_id: the_science_of_sycophancy_20260501_061709_afd7b7d2
+    created_at: '2026-05-01T06:17:09.004320'
+    status: submitted
+    github_repo_name: science-of-sycophancy-ee2b-claude
+    github_repo_url: https://github.com/Hypogenic-AI/science-of-sycophancy-ee2b-claude
